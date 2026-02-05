@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Annahat Bains | Visual Archive</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'paper': '#F0EEE5', // Warm archival paper
+              'ink': '#0F0F0F', // Deep, almost black
+              'riso-pink': '#FF0055', // Fluorescent Pink
+              'riso-blue': '#0055FF', // Bright Blue
+              'riso-yellow': '#FFCC00', // Flat Gold/Yellow
+              'riso-teal': '#00AA88', // Teal
+            },
+            fontFamily: {
+              'display': ['Anton', 'sans-serif'],
+              'serif': ['Cormorant Garamond', 'serif'],
+              'mono': ['Space Mono', 'monospace'],
+            },
+            spacing: {
+              '128': '32rem',
+              '144': '36rem',
+            },
+            cursor: {
+              'crosshair': 'crosshair',
+            },
+            backgroundImage: {
+              'halftone': "radial-gradient(circle, #0F0F0F 1px, transparent 1.5px)",
+              'halftone-light': "radial-gradient(circle, #F0EEE5 1px, transparent 1.5px)",
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--paper-color);
+        border-left: 1px solid var(--ink-color);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--ink-color);
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #FF0055;
+      }
+
+      /* Dark mode scrollbar variable handling via JS/CSS class not easy with pure Tailwind script config
+         So we keep it simple or use body class selectors */
+      .dark ::-webkit-scrollbar-track {
+        background: #0F0F0F;
+        border-left: 1px solid #F0EEE5;
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        background: #F0EEE5;
+      }
+
+      /* Utility for blend modes */
+      .blend-multiply { mix-blend-mode: multiply; }
+      .blend-screen { mix-blend-mode: screen; }
+      .blend-overlay { mix-blend-mode: overlay; }
+      .blend-difference { mix-blend-mode: difference; }
+
+      /* Texture Utility */
+      .noise-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 50;
+        opacity: 0.08;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      }
+      
+      /* Smooth anchor scrolling */
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-paper dark:bg-ink text-ink dark:text-paper overflow-x-hidden selection:bg-riso-pink selection:text-white transition-colors duration-300">
+    <!-- SVG Filters for reuse -->
+    <svg style="display: none;">
+      <defs>
+        <filter id="rough-edges">
+          <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="1" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" />
+        </filter>
+      </defs>
+    </svg>
+
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
